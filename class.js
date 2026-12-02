@@ -1,0 +1,5 @@
+// criando classes
+
+class Pokemon
+
+
