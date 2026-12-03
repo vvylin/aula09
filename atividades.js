@@ -119,3 +119,57 @@ console.log(jogo3.mostrarJogo())
 
 jogo3.registrarHoras(100)
 console.log(jogo3.horas)
+
+//////////////////////////////////////////////
+
+class AlunoAcademia {
+    constructor (nomeA, idadeA, planoA, mensalA, diasTreinados) {
+        this.nome = nomeA
+        this.idade = idadeA
+        this.plano = planoA
+        this.mensal = mensalA
+        this.diasTre = diasTreinados
+    }
+
+    mostrarDados() {
+        return `O cliente ${this.nome}, de ${this.idade} anos, está matriculado no plano ${this.plano} com mensalidade de ${this.mensal} e já acumulou ${this.diasTre} dias treinados este mês.`
+    }
+
+    registrarTreino(diaAdi) {
+        this.diasTre += diaAdi
+    }
+
+    alterarPlano(planoA, mensalA) {
+        this.plano = planoA
+        this.mensal = mensalA
+    }
+
+}
+
+let pessoaA1 = new AlunoAcademia("Paulo", 23, "anual", "R$ 119,90", 15)
+let pessoaA2 = new AlunoAcademia("Paula", 22, "mensal", "R$ 14,90", 18)
+let pessoaA3 = new AlunoAcademia("Lucas", 25, "anual", "R$ 119,90", 20)
+
+console.log(pessoaA1.mostrarDados())
+console.log(pessoaA2.mostrarDados())
+console.log(pessoaA3.mostrarDados())
+
+pessoaA1.registrarTreino(3)
+console.log(pessoaA1.diasTre)
+
+pessoaA2.registrarTreino(5)
+console.log(pessoaA2.diasTre)
+
+pessoaA3.alterarPlano("mensal", "R$ 14,90")
+
+console.log(pessoaA1.mostrarDados())
+console.log(pessoaA2.mostrarDados())
+console.log(pessoaA3.mostrarDados())
+
+//////////////////////////////////////////////
+
+class Tarefa {
+    constructor (tTitulo, tDescricao, tResponsavel, tPrioridade, tConcluida) {
+        this.titulo = tTitulo
+    }
+}
