@@ -171,5 +171,6 @@ console.log(pessoaA3.mostrarDados())
 class Tarefa {
     constructor (tTitulo, tDescricao, tResponsavel, tPrioridade, tConcluida) {
         this.titulo = tTitulo
+        this.descricao = 
     }
 }
