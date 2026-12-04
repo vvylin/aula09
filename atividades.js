@@ -171,6 +171,268 @@ console.log(pessoaA3.mostrarDados())
 class Tarefa {
     constructor (tTitulo, tDescricao, tResponsavel, tPrioridade, tConcluida) {
         this.titulo = tTitulo
-        this.descricao = 
+        this.descricao = tDescricao
+        this.responsavel = tResponsavel
+        this.prioridade = tPrioridade
+        this.concluida = tConcluida
+    }
+
+    concluirTarefa() {
+    this.concluida = true;
+    }
+
+    reabrirTarefa() {
+    this.concluida = false;
+    }
+
+}
+
+    let tarefa1 = new Tarefa(
+    "Estudar JavaScript",
+    "Praticar classes e objetos",
+    "Bella",
+    "Alta",
+    false
+)
+
+    let tarefa2 = new Tarefa(
+    "Fazer atividade",
+    "Resolver exercícios",
+    "Daniel",
+    "Média",
+    false
+)
+
+    let tarefa3 = new Tarefa(
+    "Organizar arquivos",
+    "Separar documentos",
+    "Ana",
+    "Baixa",
+    false
+)
+
+    let tarefa4 = new Tarefa(
+    "Entregar projeto",
+    "Finalizar o site",
+    "Carlos",
+    "Alta",
+    false
+)
+
+tarefa1.mostrarTarefa()
+tarefa2.mostrarTarefa()
+tarefa3.mostrarTarefa()
+tarefa4.mostrarTarefa()
+
+tarefa1.concluirTarefa()
+
+tarefa3.concluirTarefa()
+
+tarefa1.reabrirTarefa()
+
+tarefa1.mostrarTarefa()
+tarefa2.mostrarTarefa()
+tarefa3.mostrarTarefa()
+tarefa4.mostrarTarefa()
+
+tarefa2.responsavel = "Pedro"
+
+tarefa2.mostrarTarefa()
+
+//////////////////////////////////////////////
+
+class Estoque {
+    constructor(EProduto, Ecodigo, Equantidade, Epreco) {
+        this.nomeProduto = EProduto
+        this.codigo = Ecodigo
+        this.quantidade = Equantidade
+        this.preco = Epreco
+    }
+
+    mostrarEstoque() {
+    console.log("Produto: " + this.nomeProduto)
+    console.log("Código: " + this.codigo)
+    console.log("Quantidade: " + this.quantidade)
+    console.log("Preço: R$ " + this.preco)
+    }
+
+    adicionarEstoque(quantidade) {
+    this.quantidade += quantidade
+    }
+
+    retirarEstoque(quantidade) {
+    if (quantidade <= this.quantidade) {
+        this.quantidade -= quantidade
+        console.log("Retirada realizada com sucesso!")
+    } else {
+        console.log("Quantidade insuficiente no estoque!")
+        }
+    }
+
+    calcularValorEstoque() {
+    let total = this.quantidade * this.preco
+
+    console.log("Valor total: R$ " + total.toFixed(2))
+    } 
+}
+
+let produto1 = new Estoque("Notebook", 101, 10, 2500)
+let produto2 = new Estoque("Mouse", 102, 15, 50)
+let produto3 = new Estoque("Teclado", 103, 3, 120)
+
+produto1.mostrarEstoque()
+produto2.mostrarEstoque()
+produto3.mostrarEstoque()
+
+produto1.adicionarEstoque(20)
+
+produto2.retirarEstoque(5)
+
+produto3.retirarEstoque(10)
+
+produto1.calcularValorEstoque()
+produto2.calcularValorEstoque()
+produto3.calcularValorEstoque()
+
+produto1.mostrarEstoque()
+produto2.mostrarEstoque()
+produto3.mostrarEstoque()
+
+//////////////////////////////////////////////
+
+class CarroAluguel {
+    constructor(Cmarca, Cmodelo, Cano, CvalorDiaria, Cdisponivel) {
+        this.marca = Cmarca
+        this.modelo = Cmodelo
+        this.ano = Cano
+        this.valorDiaria = CvalorDiaria
+        this.disponivel = Cdisponivel
+    }
+
+    mostrarVeiculo() {
+    console.log("Marca: " + this.marca)
+    console.log("Modelo: " + this.modelo)
+    console.log("Ano: " + this.ano)
+    console.log("Valor da diária: R$ " + this.valorDiaria)
+    console.log("Disponível: " + this.disponivel)
+    }
+
+    calcularAluguel(dias) {
+    let total = this.valorDiaria * dias
+
+    console.log("Valor do aluguel: R$ " + total.toFixed(2))
+    }
+
+    alugarVeiculo() {
+    if (this.disponivel == true) {
+        this.disponivel = false
+        console.log("Aluguel realizado com sucesso!")
+    } else {
+        console.log("O veículo já está alugado!")
+        }
+    }
+
+    devolverVeiculo() {
+    this.disponivel = true
+    console.log("Veículo devolvido com sucesso!")
     }
 }
+
+let carro1 = new CarroAluguel("Toyota", "Corolla", 2023, 150, true)
+let carro2 = new CarroAluguel("Honda", "Civic", 2022, 180, true)
+let carro3 = new CarroAluguel("Volkswagen", "Polo", 2024, 120, true)
+
+carro1.mostrarVeiculo()
+carro2.mostrarVeiculo()
+carro3.mostrarVeiculo()
+
+carro1.calcularAluguel(5)
+
+carro2.calcularAluguel(3)
+
+carro1.alugarVeiculo()
+carro2.alugarVeiculo()
+carro3.alugarVeiculo()
+
+carro1.alugarVeiculo()
+
+carro2.devolverVeiculo()
+
+carro2.alugarVeiculo()
+
+carro1.mostrarVeiculo()
+carro2.mostrarVeiculo()
+carro3.mostrarVeiculo()
+
+//////////////////////////////////////////////
+
+class Curso {
+    constructor(Cnome, Cprofessor, CcargaHoraria, Cvagas, CalunosMatriculados) {
+        this.nome = Cnome
+        this.professor = Cprofessor
+        this.cargaHoraria = CcargaHoraria
+        this.vagas = Cvagas
+        this.alunosMatriculados = CalunosMatriculados
+    }
+
+    mostrarCurso() {
+    console.log("Curso: " + this.nome)
+    console.log("Professor: " + this.professor)
+    console.log("Carga horária: " + this.cargaHoraria)
+    console.log("Vagas: " + this.vagas)
+    console.log("Alunos matriculados: " + this.alunosMatriculados)
+    }
+
+    matricularAluno() {
+    if (this.alunosMatriculados < this.vagas) {
+        this.alunosMatriculados++
+        console.log("Matrícula realizada com sucesso!")
+    } else {
+        console.log("Não existem vagas disponíveis!")
+        }
+    }
+    
+    cancelarMatricula() {
+    if (this.alunosMatriculados > 0) {
+        this.alunosMatriculados--
+        console.log("Matrícula cancelada com sucesso!")
+    } else {
+        console.log("Não existem alunos matriculados!")
+        }
+    }
+
+    calcularVagasDisponiveis() {
+    let disponiveis = this.vagas - this.alunosMatriculados
+
+    console.log("Vagas disponíveis em " + this.nome + ": " + disponiveis)
+    }
+}
+
+let curso1 = new Curso( "JavaScript", "Professor João", 40, 20, 0)
+let curso2 = new Curso( "HTML e CSS", "Professora Maria", 60, 15, 0)
+let curso3 = new Curso( "Python", "Professor Pedro", 80, 2, 0)
+
+curso1.mostrarCurso()
+curso2.mostrarCurso()
+curso3.mostrarCurso()
+
+curso1.matricularAluno()
+curso1.matricularAluno()
+
+curso2.matricularAluno()
+curso2.matricularAluno()
+curso2.matricularAluno()
+
+curso3.matricularAluno()
+curso3.matricularAluno()
+curso3.matricularAluno()
+
+curso2.cancelarMatricula()
+
+curso1.calcularVagasDisponiveis()
+curso2.calcularVagasDisponiveis()
+curso3.calcularVagasDisponiveis()
+
+curso1.mostrarCurso()
+curso2.mostrarCurso()
+curso3.mostrarCurso()
